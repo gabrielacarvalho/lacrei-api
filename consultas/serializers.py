@@ -27,7 +27,5 @@ class ConsultaSerializer(serializers.ModelSerializer):
         # Só bloqueia datas passadas ao CRIAR. Ao editar uma consulta antiga
         # (ex.: marcar como "realizada"), a data já está no passado.
         if self.instance is None and value < timezone.now():
-            raise serializers.ValidationError(
-                "Não é possível agendar uma consulta no passado."
-            )
+            raise serializers.ValidationError("Não é possível agendar uma consulta no passado.")
         return value

@@ -149,9 +149,7 @@ SIMPLE_JWT = {
 # CORS - só as origens listadas no .env podem chamar a API pelo navegador
 # ------------------------------------------------------------------
 CORS_ALLOWED_ORIGINS = [
-    origem
-    for origem in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",")
-    if origem
+    origem for origem in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",") if origem
 ]
 
 # ------------------------------------------------------------------

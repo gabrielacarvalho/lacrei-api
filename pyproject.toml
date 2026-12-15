@@ -44,3 +44,24 @@ omit = [
 [tool.coverage.report]
 show_missing = true
 fail_under = 70
+
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # erros de estilo (PEP 8)
+    "F",   # erros prováveis (imports não usados, variáveis indefinidas)
+    "I",   # ordem dos imports
+    "B",   # bugs comuns (flake8-bugbear)
+    "UP",  # sintaxe moderna do Python
+    "DJ",  # boas práticas do Django
+    "S",   # segurança (flake8-bandit)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Nos testes, senhas fictícias escritas no código são esperadas
+"*/tests.py" = ["S105", "S106"]

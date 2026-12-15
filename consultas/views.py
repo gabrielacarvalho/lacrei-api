@@ -17,9 +17,7 @@ class ConsultaViewSet(viewsets.ModelViewSet):
             try:
                 profissional_id = int(profissional_id)
             except ValueError:
-                raise ValidationError(
-                    {"profissional": "Informe um ID numérico válido."}
-                )
+                raise ValidationError({"profissional": "Informe um ID numérico válido."}) from None
             queryset = queryset.filter(profissional_id=profissional_id)
 
         return queryset

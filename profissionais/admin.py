@@ -1,3 +1,9 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Profissional
+
+
+@admin.register(Profissional)
+class ProfissionalAdmin(admin.ModelAdmin):
+    list_display = ["nome_social", "profissao", "cidade", "uf", "email"]
+    search_fields = ["nome_social", "profissao", "cidade"]
