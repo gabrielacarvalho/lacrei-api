@@ -29,3 +29,18 @@ dev = [
     "ruff (>=0.17.7,<0.18.0)",
     "coverage (>=7.18.0,<8.0.0)"
 ]
+
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    ".venv/*",
+    "*/migrations/*",
+    "manage.py",
+    "config/asgi.py",
+    "config/wsgi.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 70
