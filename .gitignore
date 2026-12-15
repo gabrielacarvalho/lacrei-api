@@ -1,0 +1,17 @@
+# Segredos - NUNCA versionar
+.env
+
+# Ambiente virtual
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Banco local e testes
+db.sqlite3
+.coverage
+htmlcov/
+
+# Editor
+.vscode/
