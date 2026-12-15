@@ -1,3 +1,25 @@
-from django.shortcuts import render
+from rest_framework import viewsets
+from rest_framework.exceptions import ValidationError
 
-# Create your views here.
+from .models import Consulta
+from .serializers import ConsultaSerializer
+
+
+class ConsultaViewSet(viewsets.ModelViewSet):
+    queryset = Consulta.objects.select_related("profissional")
+    serializer_class = ConsultaSerializer
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        profissional_id = self.request.query_params.get("profissional")
+
+        if profissional_id is not None:
+            try:
+                profissional_id = int(profissional_id)
+            except ValueError:
+                raise ValidationError(
+                    {"profissional": "Informe um ID numérico válido."}
+                )
+            queryset = queryset.filter(profissional_id=profissional_id)
+
+        return queryset
