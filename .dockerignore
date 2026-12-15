@@ -1,0 +1,16 @@
+# Segredos - nunca dentro da imagem
+.env
+
+# Ambiente virtual do Windows (a imagem cria o dela)
+.venv/
+
+# Git, cache e relatórios
+.git/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+.ruff_cache/
+.vscode/
+
+staticfiles/
