@@ -1,3 +1,4 @@
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_view
 from rest_framework import viewsets
 from rest_framework.exceptions import ValidationError
 
@@ -5,6 +6,18 @@ from .models import Consulta
 from .serializers import ConsultaSerializer
 
 
+@extend_schema_view(
+    list=extend_schema(
+        parameters=[
+            OpenApiParameter(
+                name="profissional",
+                type=int,
+                description="Filtra as consultas pelo ID da pessoa profissional.",
+                required=False,
+            )
+        ]
+    )
+)
 class ConsultaViewSet(viewsets.ModelViewSet):
     queryset = Consulta.objects.select_related("profissional")
     serializer_class = ConsultaSerializer

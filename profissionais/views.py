@@ -1,4 +1,5 @@
 from django.db.models import ProtectedError
+from drf_spectacular.utils import extend_schema
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -17,14 +18,20 @@ class ProfissionalViewSet(viewsets.ModelViewSet):
         try:
             return super().destroy(request, *args, **kwargs)
         except ProtectedError:
-            return Response(
+                       return Response(
                 {
-                    "detail": "Não é possível excluir: este profissional possui "
-                    "consultas vinculadas."
+                    "detail": (
+                        "Não é possível excluir: este profissional "
+                        "possui consultas vinculadas."
+                    )
                 },
                 status=status.HTTP_409_CONFLICT,
             )
 
+    @extend_schema(
+        summary="Busca as consultas de um profissional",
+        responses=ConsultaSerializer(many=True),
+    )
     @action(detail=True, methods=["get"])
     def consultas(self, request, pk=None):
         """Busca as consultas de um profissional pelo ID dele."""

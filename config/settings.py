@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "corsheaders",
     "rest_framework",
+    "drf_spectacular",
     "profissionais",
     "consultas",
 ]
@@ -130,6 +131,8 @@ REST_FRAMEWORK = {
     "DEFAULT_PARSER_CLASSES": [
         "rest_framework.parsers.JSONParser",
     ],
+    # Gera a documentação OpenAPI (Swagger) automaticamente
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 
 # Em desenvolvimento, mantém a página navegável do DRF pra facilitar testes
@@ -190,4 +193,18 @@ LOGGING = {
         "handlers": ["console"],
         "level": os.getenv("DJANGO_LOG_LEVEL", "WARNING"),
     },
+}
+
+# ------------------------------------------------------------------
+# Documentação da API (Swagger / Redoc)
+# ------------------------------------------------------------------
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Lacrei Saúde - API de Consultas",
+    "DESCRIPTION": (
+        "API RESTful para gerenciamento de pessoas profissionais da saúde "
+        "e consultas. Autentique em /api/v1/auth/token/ e use o botão "
+        "'Authorize' com o access token."
+    ),
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
 }
