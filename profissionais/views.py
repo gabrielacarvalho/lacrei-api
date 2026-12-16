@@ -18,11 +18,10 @@ class ProfissionalViewSet(viewsets.ModelViewSet):
         try:
             return super().destroy(request, *args, **kwargs)
         except ProtectedError:
-                       return Response(
+            return Response(
                 {
                     "detail": (
-                        "Não é possível excluir: este profissional "
-                        "possui consultas vinculadas."
+                        "Não é possível excluir: este profissional possui consultas vinculadas."
                     )
                 },
                 status=status.HTTP_409_CONFLICT,
